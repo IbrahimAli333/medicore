@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "insurance_authorizations",
+  "columns": [
+    "id",
+    "policy_id",
+    "patient_id",
+    "appointment_id",
+    "visit_id",
+    "authorization_number",
+    "service_type",
+    "status",
+    "requested_at",
+    "approved_at",
+    "expires_at",
+    "notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

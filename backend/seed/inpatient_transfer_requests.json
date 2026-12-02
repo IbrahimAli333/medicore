@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_transfer_requests",
+  "columns": [
+    "id",
+    "admission_id",
+    "patient_id",
+    "from_ward_id",
+    "from_room_id",
+    "from_bed_id",
+    "requested_ward_id",
+    "requested_room_id",
+    "requested_bed_id",
+    "priority",
+    "reason",
+    "status",
+    "requested_by_id",
+    "requested_at",
+    "completed_by_id",
+    "completed_at",
+    "cancelled_by_id",
+    "cancelled_at",
+    "notes",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

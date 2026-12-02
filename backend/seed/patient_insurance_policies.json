@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "patient_insurance_policies",
+  "columns": [
+    "id",
+    "patient_id",
+    "provider_id",
+    "plan_name",
+    "policy_number",
+    "group_number",
+    "subscriber_name",
+    "subscriber_relationship",
+    "coverage_start",
+    "coverage_end",
+    "is_primary",
+    "status",
+    "eligibility_status",
+    "eligibility_checked_at",
+    "eligibility_reference",
+    "eligibility_notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

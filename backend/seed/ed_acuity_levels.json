@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "ed_acuity_levels",
+  "columns": [
+    "id",
+    "system",
+    "level",
+    "code",
+    "name",
+    "description",
+    "color_token",
+    "target_triage_minutes",
+    "target_provider_minutes",
+    "escalation_minutes",
+    "is_critical",
+    "is_active",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

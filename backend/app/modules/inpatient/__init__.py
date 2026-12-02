@@ -1,0 +1,2 @@
+"""Inpatient / stasionar operations module."""
+

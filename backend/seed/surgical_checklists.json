@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "surgical_checklists",
+  "columns": [
+    "id",
+    "case_id",
+    "consent_signed",
+    "labs_complete",
+    "imaging_complete",
+    "anesthesia_clearance",
+    "blood_availability",
+    "allergies_reviewed",
+    "medication_holds",
+    "npo_confirmed",
+    "notes",
+    "completed_at",
+    "completed_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

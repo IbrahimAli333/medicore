@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inventory_vendors",
+  "columns": [
+    "id",
+    "code",
+    "name",
+    "contact_name",
+    "email",
+    "phone",
+    "address",
+    "payment_terms",
+    "lead_time_days",
+    "quality_rating",
+    "is_active",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

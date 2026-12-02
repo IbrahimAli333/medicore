@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "audit_logs",
+  "columns": [
+    "id",
+    "hospital_id",
+    "actor_id",
+    "action",
+    "entity_type",
+    "entity_id",
+    "ip_address",
+    "user_agent",
+    "details",
+    "created_at"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

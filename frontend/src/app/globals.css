@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Hospital dark theme — slate base, medical teal accent */
+    --background: 222 32% 5%;
+    --foreground: 210 20% 96%;
+
+    --surface: 222 28% 8%;
+    --surface-elevated: 222 24% 11%;
+    --surface-sunken: 224 36% 4%;
+
+    --card: 222 28% 8%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 30% 7%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 187 92% 45%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 215 16% 18%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 215 16% 16%;
+    --muted-foreground: 217 10% 64%;
+
+    --accent: 217 19% 18%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 152 64% 40%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 38 92% 52%;
+    --warning-foreground: 222 47% 8%;
+
+    --border: 217 20% 16%;
+    --input: 217 20% 14%;
+    --ring: 187 92% 45%;
+
+    --radius: 0.625rem;
+
+    --font-sans: "Inter", "InterVariable";
+    --font-mono: "JetBrains Mono", "Menlo";
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+
+  /* Subtle, dark-mode scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-radial-fade {
+    background: radial-gradient(
+      ellipse at top,
+      hsl(var(--primary) / 0.08),
+      transparent 60%
+    );
+  }
+}

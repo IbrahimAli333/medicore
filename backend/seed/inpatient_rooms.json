@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_rooms",
+  "columns": [
+    "id",
+    "ward_id",
+    "room_number",
+    "name",
+    "room_type",
+    "gender_restriction",
+    "is_icu",
+    "isolation_capable",
+    "status",
+    "notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

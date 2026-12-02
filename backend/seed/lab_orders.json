@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "lab_orders",
+  "columns": [
+    "id",
+    "order_number",
+    "patient_id",
+    "visit_id",
+    "ordering_provider_id",
+    "department_id",
+    "status",
+    "priority",
+    "panel_code",
+    "panel_name",
+    "clinical_note",
+    "has_critical_result",
+    "requested_at",
+    "collected_at",
+    "reported_at",
+    "cancelled_at",
+    "cancel_reason",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

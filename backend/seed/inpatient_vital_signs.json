@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_vital_signs",
+  "columns": [
+    "id",
+    "admission_id",
+    "patient_id",
+    "recorded_by_id",
+    "recorded_at",
+    "temperature_c",
+    "heart_rate",
+    "systolic_bp",
+    "diastolic_bp",
+    "respiratory_rate",
+    "oxygen_saturation",
+    "pain_score",
+    "is_critical",
+    "notes",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

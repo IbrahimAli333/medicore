@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inventory_purchase_orders",
+  "columns": [
+    "id",
+    "po_number",
+    "vendor_id",
+    "status",
+    "requested_by_department_id",
+    "ordered_at",
+    "expected_at",
+    "submitted_at",
+    "approved_at",
+    "approved_by_id",
+    "completed_at",
+    "cancelled_at",
+    "cancel_reason",
+    "subtotal_amount",
+    "notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

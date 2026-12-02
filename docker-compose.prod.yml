@@ -1,0 +1,94 @@
+# Production/pilot composition for MediCore.
+#
+# Usage:
+#   1. Generate secrets:            ./scripts/generate_pilot_secrets.sh
+#   2. Fill in deploy/pilot.env     (compose interpolation values)
+#      and backend/.env.production  (backend settings; see the .example files)
+#   3. docker compose -f docker-compose.prod.yml --env-file deploy/pilot.env up --build -d
+#   4. docker compose -f docker-compose.prod.yml exec api alembic upgrade head
+#
+# Differences from the dev docker-compose.yml, on purpose:
+#   - Postgres publishes NO host port: it is reachable only on the internal
+#     compose network.
+#   - No source bind mounts, no --reload; containers run the built images.
+#   - The frontend is included, built from frontend/Dockerfile (non-root,
+#     standalone) with clinic profile defaults.
+#   - Caddy terminates TLS and is the only service publishing ports.
+#     SESSION_COOKIE_SECURE=true means the app only works over HTTPS.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hospital_system
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PILOT_DB_PASSWORD:?set PILOT_DB_PASSWORD in deploy/pilot.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hospital_system"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env.production
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${PILOT_DB_PASSWORD:?set PILOT_DB_PASSWORD in deploy/pilot.env}@db:5432/hospital_system
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${PILOT_PUBLIC_API_URL:?set PILOT_PUBLIC_API_URL in deploy/pilot.env}
+        NEXT_PUBLIC_APP_NAME: ${PILOT_APP_NAME:-MediCore}
+        NEXT_PUBLIC_APP_ENV: production
+        NEXT_PUBLIC_OPERATING_PROFILE: ${PILOT_OPERATING_PROFILE:-clinic}
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "3000"
+
+  notifications-worker:
+    profiles: ["workers"]
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env.production
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${PILOT_DB_PASSWORD:?set PILOT_DB_PASSWORD in deploy/pilot.env}@db:5432/hospital_system
+    depends_on:
+      db:
+        condition: service_healthy
+    command: python -m app.scripts.run_notification_outbox --interval 5
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - frontend
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

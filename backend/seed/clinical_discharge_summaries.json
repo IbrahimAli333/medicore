@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "clinical_discharge_summaries",
+  "columns": [
+    "id",
+    "patient_id",
+    "visit_id",
+    "admission_id",
+    "note_id",
+    "status",
+    "disposition",
+    "summary",
+    "discharge_instructions",
+    "follow_up_plan",
+    "medication_reconciliation",
+    "prepared_by_id",
+    "signed_by_id",
+    "signed_at",
+    "archived_by_id",
+    "archived_at",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

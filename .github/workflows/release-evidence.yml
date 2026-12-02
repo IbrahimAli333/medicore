@@ -1,0 +1,46 @@
+name: Release Evidence
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  backend-container-sbom-evidence:
+    name: Backend container SBOM evidence (checksum fallback)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate backend container release evidence
+        run: make container-release-evidence
+      - name: Verify backend container SBOM checksum manifest metadata
+        run: |
+          make container-release-evidence-verify \
+            RELEASE_EVIDENCE_EXPECTED_SHA="$GITHUB_SHA" \
+            RELEASE_EVIDENCE_EXPECTED_REPOSITORY="$GITHUB_REPOSITORY" \
+            RELEASE_EVIDENCE_EXPECTED_WORKFLOW="$GITHUB_WORKFLOW" \
+            RELEASE_EVIDENCE_EXPECTED_RUN_ID="$GITHUB_RUN_ID" \
+            RELEASE_EVIDENCE_EXPECTED_EVENT_NAME="$GITHUB_EVENT_NAME"
+      - name: Document GitHub attestation unavailable and checksum evidence
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ## Release evidence
+
+          GitHub artifact attestation storage is unavailable for this private user-owned repository.
+          Capture the uploaded `backend-container-sbom` artifact, which contains:
+          - `artifacts/security/backend-container-sbom.cdx.json`
+          - `artifacts/security/backend-container-sbom.sha256.json`
+
+          Also capture successful CI `security` and `container-security` job references for the same commit.
+          EOF
+      - name: Upload backend container SBOM and checksum manifest
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-container-sbom
+          path: |
+            artifacts/security/backend-container-sbom.cdx.json
+            artifacts/security/backend-container-sbom.sha256.json
+          if-no-files-found: error

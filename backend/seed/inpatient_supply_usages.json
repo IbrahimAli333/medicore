@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_supply_usages",
+  "columns": [
+    "id",
+    "admission_id",
+    "patient_id",
+    "ward_id",
+    "stock_location_id",
+    "item_id",
+    "stock_lot_id",
+    "movement_id",
+    "quantity",
+    "reason",
+    "notes",
+    "used_by_id",
+    "used_at",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

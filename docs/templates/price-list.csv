@@ -1,0 +1,3 @@
+code,name,revenue_category,unit_price,item_type,description
+EXAMPLE-KONS,Terapevt müayinəsi,consultation,30.00,service,Delete the EXAMPLE rows before importing
+EXAMPLE-EKQ,Elektrokardioqramma,diagnostics,15.00,service,

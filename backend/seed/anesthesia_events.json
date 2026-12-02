@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "anesthesia_events",
+  "columns": [
+    "id",
+    "case_id",
+    "event_type",
+    "event_time",
+    "medication",
+    "notes",
+    "vitals_json",
+    "recorded_by_id",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

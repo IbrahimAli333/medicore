@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "imaging_critical_findings",
+  "columns": [
+    "id",
+    "order_id",
+    "report_id",
+    "patient_id",
+    "severity",
+    "finding",
+    "notified_to",
+    "notification_method",
+    "read_back_confirmed",
+    "communicated_at",
+    "communicated_by_id",
+    "acknowledged_at",
+    "acknowledged_by_id",
+    "notes",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

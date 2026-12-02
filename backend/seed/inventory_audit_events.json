@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inventory_audit_events",
+  "columns": [
+    "id",
+    "actor_id",
+    "entity_type",
+    "entity_id",
+    "action",
+    "item_id",
+    "stock_lot_id",
+    "movement_id",
+    "purchase_order_id",
+    "transfer_id",
+    "vendor_id",
+    "details",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

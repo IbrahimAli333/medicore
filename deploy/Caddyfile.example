@@ -1,0 +1,23 @@
+# Caddy reverse proxy for the MediCore pilot.
+# Copy to deploy/Caddyfile and replace the site address.
+#
+# Public DNS name (VPS or hospital machine with a real domain):
+#   Caddy provisions Let's Encrypt certificates automatically.
+# LAN-only hostname (hospital machine without public DNS):
+#   keep `tls internal` and install Caddy's local CA certificate on the
+#   reception/billing workstations once (https://caddyserver.com/docs/local-https).
+
+medicore.example.az {
+	# For LAN-only deployments uncomment:
+	# tls internal
+
+	# Backend API (session cookies + CSRF flow through unchanged).
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	# Everything else is the Next.js frontend.
+	handle {
+		reverse_proxy frontend:3000
+	}
+}

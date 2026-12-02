@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "staff_patient_assignments",
+  "columns": [
+    "id",
+    "staff_profile_id",
+    "patient_id",
+    "relationship_type",
+    "is_active",
+    "starts_at",
+    "ends_at",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "lab_critical_acknowledgements",
+  "columns": [
+    "id",
+    "result_id",
+    "acknowledged_at",
+    "acknowledged_by_id",
+    "notified_to",
+    "notes",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

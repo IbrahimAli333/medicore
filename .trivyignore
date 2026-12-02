@@ -1,0 +1,23 @@
+# Documented temporary container scan exceptions. Keep in sync with
+# docs/runbooks/security-advisory-exception-register.json and remove entries as
+# soon as fixed compatible base images or dependencies are available.
+
+# Residual Debian 13.6 base-layer findings from python:3.12-slim-trixie digest
+# sha256:7a8b475003c4fe15a2cd4e55e5cfc2f3560bdc9333d624f24cdd6d4340fd7a17.
+# Every listed finding lacked a compatible fixed trixie package on 2026-08-27.
+# Seven Perl entries were removed after exact-image qualification on both
+# architectures on 2026-09-12; see HANDOFF_CODEX.md. Remaining risk is not renewed.
+# Two SQLite entries and one gzip entry were removed after both-architecture
+# exact-image qualification on 2026-09-12; prior history remains in the register.
+CVE-2025-69720
+CVE-2026-54369
+CVE-2026-9538
+
+# 2026-09-14 (SEC-EXC-006): util-linux 2.41.5-0+deb13u1 and systemd
+# 257.13-1~deb13u1 HIGH findings with no fixed trixie package (fixed only in
+# sid). Local privilege-escalation paths unused by the non-root API container.
+CVE-2026-16742
+CVE-2026-76642
+CVE-2026-78408
+CVE-2026-78409
+CVE-2026-78410

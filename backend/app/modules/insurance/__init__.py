@@ -1,0 +1,1 @@
+"""Insurance operational module."""

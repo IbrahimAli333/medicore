@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "lab_specimens",
+  "columns": [
+    "id",
+    "order_id",
+    "accession_number",
+    "specimen_type",
+    "container",
+    "source",
+    "collected_at",
+    "collected_by_id",
+    "received_at",
+    "received_by_id",
+    "status",
+    "conditions",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

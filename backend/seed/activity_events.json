@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "activity_events",
+  "columns": [
+    "id",
+    "hospital_id",
+    "event_type",
+    "priority",
+    "category",
+    "source_module",
+    "source_entity_type",
+    "source_entity_id",
+    "title",
+    "description",
+    "title_i18n",
+    "description_i18n",
+    "actor_id",
+    "patient_id",
+    "department_id",
+    "metadata_json",
+    "created_at"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

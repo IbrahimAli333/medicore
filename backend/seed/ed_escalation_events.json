@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "ed_escalation_events",
+  "columns": [
+    "id",
+    "encounter_id",
+    "patient_id",
+    "department_id",
+    "alert_type",
+    "priority",
+    "threshold_minutes",
+    "observed_minutes",
+    "message",
+    "status",
+    "dedupe_key",
+    "resolved_by_id",
+    "resolved_at",
+    "metadata_json",
+    "created_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

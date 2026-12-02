@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "ai_suggestions",
+  "columns": [
+    "id",
+    "session_id",
+    "message_id",
+    "requesting_user_id",
+    "patient_id",
+    "module_context",
+    "suggestion_type",
+    "title",
+    "content",
+    "status",
+    "accepted_by_id",
+    "accepted_at",
+    "rejected_by_id",
+    "rejected_at",
+    "review_note",
+    "safety_flags_json",
+    "source_context_json",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

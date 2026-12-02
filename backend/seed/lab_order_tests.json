@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "lab_order_tests",
+  "columns": [
+    "id",
+    "order_id",
+    "catalog_test_id",
+    "test_code",
+    "test_name",
+    "loinc",
+    "unit",
+    "reference_low",
+    "reference_high",
+    "critical_low",
+    "critical_high",
+    "reference_text",
+    "sort_order",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

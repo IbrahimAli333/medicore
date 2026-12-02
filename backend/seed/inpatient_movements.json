@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_movements",
+  "columns": [
+    "id",
+    "admission_id",
+    "patient_id",
+    "movement_type",
+    "from_ward_id",
+    "from_room_id",
+    "from_bed_id",
+    "to_ward_id",
+    "to_room_id",
+    "to_bed_id",
+    "reason",
+    "initiated_by_id",
+    "occurred_at",
+    "metadata_json",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

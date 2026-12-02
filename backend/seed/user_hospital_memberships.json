@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "user_hospital_memberships",
+  "columns": [
+    "id",
+    "user_id",
+    "hospital_id",
+    "role",
+    "is_active",
+    "is_default",
+    "created_at"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "ed_room_assignments",
+  "columns": [
+    "id",
+    "encounter_id",
+    "patient_id",
+    "room_id",
+    "previous_room_id",
+    "reason",
+    "assigned_by_id",
+    "assigned_at",
+    "released_at",
+    "is_active",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

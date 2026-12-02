@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "inpatient_wards",
+  "columns": [
+    "id",
+    "name",
+    "code",
+    "department_id",
+    "stock_location_id",
+    "care_setting",
+    "floor",
+    "specialty",
+    "gender_restriction",
+    "is_icu",
+    "isolation_capable",
+    "status",
+    "is_active",
+    "notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

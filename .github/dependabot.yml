@@ -1,0 +1,66 @@
+# Dependency update PRs. Every PR runs the full CI (backend, frontend,
+# security audit, container scan), so updates are only merged once the same
+# gates as hand-written changes pass. Patch and minor updates are grouped per
+# ecosystem to keep review load down.
+#
+# Major versions are ignored until after the hospital pilot; revisit then.
+# A security fix that needs a major version is handled by hand. CI's
+# pip-audit and npm audit gates flag vulnerable pins regardless.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies, backend]
+    groups:
+      backend-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies, frontend]
+    groups:
+      frontend-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directories:
+      - /backend
+      - /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [dependencies, docker]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # The backend and its CI, version guard and scan exceptions are qualified
+      # on Python 3.12; a newer interpreter is a runtime change, not a routine bump.
+      - dependency-name: "python"
+        versions: [">= 3.13"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [dependencies, ci]
+    groups:
+      github-actions:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

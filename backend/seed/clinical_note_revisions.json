@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "clinical_note_revisions",
+  "columns": [
+    "id",
+    "note_id",
+    "actor_id",
+    "action",
+    "previous_status",
+    "new_status",
+    "reason",
+    "snapshot_json",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

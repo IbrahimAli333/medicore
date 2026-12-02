@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "departments",
+  "columns": [
+    "id",
+    "name",
+    "code",
+    "care_setting",
+    "description",
+    "is_active",
+    "is_deleted",
+    "created_by_id",
+    "updated_by_id",
+    "deleted_by_id",
+    "deleted_at",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

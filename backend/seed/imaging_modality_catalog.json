@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "imaging_modality_catalog",
+  "columns": [
+    "id",
+    "code",
+    "name",
+    "description",
+    "is_active",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

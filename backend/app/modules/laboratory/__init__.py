@@ -1,0 +1,2 @@
+"""Laboratory / LIS module."""
+

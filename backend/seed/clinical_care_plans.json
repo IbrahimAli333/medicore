@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "clinical_care_plans",
+  "columns": [
+    "id",
+    "patient_id",
+    "visit_id",
+    "admission_id",
+    "title",
+    "diagnosis",
+    "summary",
+    "status",
+    "assigned_to_id",
+    "assigned_staff_profile_id",
+    "next_reassessment_at",
+    "last_reassessed_at",
+    "completed_at",
+    "metadata_json",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

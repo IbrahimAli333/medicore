@@ -1,0 +1,151 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: hospital_system_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d hospital_system_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/hospital_system_test
+      ALEMBIC_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/hospital_system_test
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/hospital_system_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Check Alembic has expected head
+        run: |
+          python - <<'PY'
+          from alembic.config import Config
+          from alembic.script import ScriptDirectory
+
+          expected_head = "202609250003"
+          heads = ScriptDirectory.from_config(Config("alembic.ini")).get_heads()
+          if heads != [expected_head]:
+              raise SystemExit(f"Expected Alembic head {expected_head}, found {heads}")
+          print(f"Alembic head: {heads[0]}")
+          PY
+      - name: Upgrade Postgres schema to head
+        run: python -m alembic upgrade head
+      - name: Run tenant preflight after tenant hardening migrations
+        run: python -m app.scripts.tenant_preflight --database-url "$TEST_DATABASE_URL" --strict-schema --include-candidate-gaps
+      - name: Run backend tests with DB skip guard
+        run: |
+          python -m pytest -q -rs --junitxml=/tmp/backend-pytest.xml
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          report = Path("/tmp/backend-pytest.xml")
+          root = ET.parse(report).getroot()
+          skipped_db_tests = []
+          for testcase in root.iter("testcase"):
+              skipped = testcase.find("skipped")
+              if skipped is None:
+                  continue
+              classname = testcase.attrib.get("classname", "")
+              skip_message = skipped.attrib.get("message", "")
+              if classname.startswith("tests.db.") or "TEST_DATABASE_URL is not configured" in skip_message:
+                  skipped_db_tests.append(f"{classname}.{testcase.attrib.get('name', '')}")
+
+          if skipped_db_tests:
+              details = "\n".join(f"- {test_name}" for test_name in skipped_db_tests)
+              raise SystemExit(f"DB-backed tests were skipped in CI:\n{details}")
+          PY
+      - run: python -m alembic heads
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: make api-types
+      - run: make permissions-check
+      - name: Check generated API files are current
+        run: git diff --exit-code -- frontend/src/lib/api/openapi.json frontend/src/lib/api/generated.d.ts frontend/src/lib/auth/backend-permissions.generated.ts
+      - run: npm run test:run
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e -- --project=chromium
+        working-directory: frontend
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: make security-audit
+      - run: make production-runtime-dependency-audit
+
+  container-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: make security-exception-applicability
+      - run: make container-release-evidence
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backend-container-sbom
+          path: |
+            artifacts/security/backend-container-sbom.cdx.json
+            artifacts/security/backend-container-sbom.sha256.json
+          if-no-files-found: error

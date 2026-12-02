@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "staff_module_assignments",
+  "columns": [
+    "id",
+    "staff_profile_id",
+    "module_key",
+    "is_active",
+    "assigned_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

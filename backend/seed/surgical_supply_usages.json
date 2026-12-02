@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "surgical_supply_usages",
+  "columns": [
+    "id",
+    "case_id",
+    "patient_id",
+    "item_id",
+    "quantity",
+    "location_id",
+    "stock_lot_id",
+    "movement_ids",
+    "surgical_kit_code",
+    "is_implant",
+    "implant_name",
+    "implant_serial_number",
+    "implant_lot_number",
+    "implant_manufacturer",
+    "device_issue",
+    "reason",
+    "notes",
+    "used_by_id",
+    "used_at",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

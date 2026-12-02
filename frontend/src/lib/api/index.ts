@@ -1,0 +1,26 @@
+export * from "./client";
+export * from "./endpoints";
+export * from "./types";
+
+export { authApi } from "./auth";
+export { patientsApi } from "./patients";
+export { insuranceApi } from "./insurance";
+export { billingApi } from "./billing";
+export { laboratoryApi } from "./laboratory";
+export { imagingApi } from "./imaging";
+export { pharmacyApi } from "./pharmacy";
+export { inpatientApi } from "./inpatient";
+export { emergencyApi } from "./emergency";
+export { surgeryApi } from "./surgery";
+export { aiAssistantApi } from "./ai-assistant";
+export { clinicalApi } from "./clinical";
+export { inventoryApi } from "./inventory";
+export { notificationsApi } from "./notifications";
+export { analyticsApi } from "./analytics";
+export { usersApi } from "./users";
+export { auditApi } from "./audit";
+export { hospitalsApi } from "./hospitals";
+export { departmentsApi } from "./departments";
+export { staffApi } from "./staff";
+export { appointmentsApi } from "./appointments";
+export { visitsApi } from "./visits";

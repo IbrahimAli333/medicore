@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "billing_payments",
+  "columns": [
+    "id",
+    "invoice_id",
+    "patient_id",
+    "amount",
+    "refunded_amount",
+    "payment_method",
+    "payment_reference",
+    "status",
+    "paid_at",
+    "voided_at",
+    "voided_by_id",
+    "notes",
+    "created_by_id",
+    "updated_by_id",
+    "created_at",
+    "updated_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}

@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "advisory_ids": [
+        "CVE-2025-69720",
+        "CVE-2026-54369",
+        "CVE-2026-9538"
+      ],
+      "component": "Debian 13.6 base layer from python:3.12-slim-trixie",
+      "created": "2026-06-22",
+      "id": "SEC-EXC-005",
+      "mitigation": "Build with --pull, install the fixed trixie OpenSSL, Perl, PCRE2, SQLite and gzip packages pinned in backend/Dockerfile, keep the runtime image narrow and non-root, avoid shell/archive processing and untrusted SQLite FTS5 database ingestion in the API container, and rerun make security-exception-applicability and make container-security-audit for every release candidate.",
+      "owner": "Application/security owner",
+      "package": "ncurses packages 6.5+20250216-2, perl-base 5.40.1-6+deb13u1, and libacl1 2.3.2-2+b1 in the official Python slim base image",
+      "project_phase": "security-container-image-scan-gate",
+      "reason": "2026-09-12 further scope narrowing only: exact-image Linux arm64 (native VM) and amd64 (QEMU emulated) qualification, with identical platform bases per comparison pair and the same frozen Trivy 0.71.2 database (UpdatedAt 2026-09-12T13:01:09.044712903Z), demonstrates removal of CVE-2026-11822 and CVE-2026-11824 by libsqlite3-0 3.46.1-7+deb13u2, and CVE-2026-41992 by gzip 1.13-1+deb13u1. Those three IDs are removed from this active entry. The same task fixes two previously unsuppressed PCRE2 HIGH matches with libpcre2-8-0 10.46-1~deb13u2; no PCRE2 exception is introduced. Only those three runtime packages change; prior Perl and installed-pip improvements and all exact-image compatibility checks are preserved. Full candidate scans retain 46 HIGH matches, lower-severity findings including five SQLite matches, and all three private pip bundle findings. The ensurepip pip 25.0.1 seed also remains unresolved. The three remaining active IDs are preserved without renewed acceptance or extended revisit conditions; release_approved=false. Exact image identities, evidence and checks are in the latest Debian qualification section of HANDOFF_CODEX.md. Prior narrowing and historical assessment follow verbatim: 2026-09-12 scope narrowing only: exact-image Linux arm64 (native VM) and amd64 (QEMU emulated) baseline/candidate pairs, using identical pinned bases per architecture and one frozen Trivy 0.71.2 database (UpdatedAt 2026-09-12T13:01:09.044712903Z), demonstrate removal of CVE-2026-13221, CVE-2026-42496, CVE-2026-42497, CVE-2026-48962, CVE-2026-57432, CVE-2026-57433 and CVE-2026-8376 after installing perl-base 5.40.1-6+deb13u1. Only that installed package changes; all exact-image compatibility checks pass. Those seven IDs are removed from the active advisory_ids list. The six remaining IDs, including CVE-2026-9538, are preserved without renewed acceptance; SQLite and gzip fixed-package reassessment remains pending. Each full candidate scan retains 49 HIGH matches and other lower-severity findings; release_approved=false. Exact identities, evidence and checks are recorded in the latest Perl qualification section of HANDOFF_CODEX.md. Historical 2026-08-27 assessment follows verbatim; its counts and acceptance statement describe that historical scope: A fresh 2026-08-27 pull of python:3.12-slim-trixie resolved digest sha256:7a8b475003c4fe15a2cd4e55e5cfc2f3560bdc9333d624f24cdd6d4340fd7a17. Trivy 0.71.2 with vulnerability DB UpdatedAt 2026-08-27T09:58:17Z initially reported 14 unique CVEs across 19 HIGH/CRITICAL rows. CVE-2026-14456 had Trivy FixedVersion 3.5.7-1~deb13u2 for libssl3t64, openssl, and openssl-provider-legacy; the Debian trixie-security apt candidate and Security Tracker confirmed that fixed version, so backend/Dockerfile now installs those three exact packages. The post-remediation rebuilt backend scan contains 13 residual CVEs across 16 rows, with empty Trivy FixedVersion values: CVE-2025-69720 in four ncurses packages at 6.5+20250216-2; CVE-2026-11822 and CVE-2026-11824 in libsqlite3-0 3.46.1-7+deb13u1; CVE-2026-13221, CVE-2026-42496, CVE-2026-42497, CVE-2026-48962, CVE-2026-57432, CVE-2026-57433, CVE-2026-8376, and CVE-2026-9538 in perl-base 5.40.1-6; CVE-2026-41992 in gzip 1.13-1; and CVE-2026-54369 in libacl1 2.3.2-2+b1. A fresh trixie apt index reported each residual installed version as the candidate, and Debian's Security Tracker kept the residual source-package issues open. CVE-2026-53615 is absent from the current unsuppressed image scan and is removed from the exception. The supported official python:3.12-slim tag resolves to the same trixie digest; python:3.12-slim-bookworm digest sha256:0f5b26b9518d002b6173fd61daad821fa340635ebfec5bba471013f9ca114579 is worse at 17 unique CVEs across 34 rows. This exception accepts temporary residual risk for the 13 listed CVEs; it does not remediate those vulnerabilities.",
+      "revisit_condition": "A fixed python:3.12-slim-trixie base digest, a published fixed Debian package version, another compatible official Python 3.12 Debian slim base without HIGH/CRITICAL Trivy findings, or before production/real-data load, whichever comes first.",
+      "scope": "Backend container image scan only.",
+      "source_tool": "trivy",
+      "updated": "2026-09-12"
+    },
+    {
+      "advisory_ids": [
+        "CVE-2026-16742",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ],
+      "component": "Debian 13 base layer from python:3.12-slim-trixie",
+      "created": "2026-09-14",
+      "id": "SEC-EXC-006",
+      "mitigation": "The API container runs as the non-root app user with no fstab entries, no mount helpers, no nsenter invocations and no systemd-homed; the affected binaries and libraries are Essential base-image packages that are never executed by the application. Keep the runtime image narrow and non-root, keep --pull builds, and rerun make security-exception-applicability and make container-security-audit for every release candidate.",
+      "owner": "Application/security owner",
+      "package": "util-linux 2.41.5-0+deb13u1 (bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux) and systemd 257.13-1~deb13u1 (libsystemd0, libudev1) in the official Python slim base image",
+      "project_phase": "security-container-image-scan-gate",
+      "reason": "2026-09-14: the Trivy vulnerability database used by CI run 34733153855 began reporting four util-linux HIGH advisories (CVE-2026-76642 failed mount-helper exit status, CVE-2026-78408 nsenter --join-cgroup descriptor leak, CVE-2026-78409 X-mount.subdir detached-tree resolution, CVE-2026-78410 restricted bind mounts not pinning the source) and one systemd HIGH advisory (CVE-2026-16742 systemd-homed local privilege escalation). Trivy reports an empty FixedVersion for every affected package, and the Debian Security Tracker on 2026-09-14 lists trixie and trixie-security as vulnerable at util-linux 2.41.5-0+deb13u1 and systemd 257.13-1~deb13u1, with fixes only in sid (util-linux 2.42.3-1, systemd 262~rc2-1). All five are local privilege-escalation paths that require a privileged mount, nsenter or homed workflow that does not exist inside the non-root API container. Accepted by the repository owner on 2026-09-14. This exception accepts temporary residual risk for the five listed CVEs; it does not remediate them. release_approved=false remains unchanged.",
+      "revisit_condition": "A published fixed trixie package version for util-linux or systemd, a fixed python:3.12-slim-trixie base digest, another compatible official Python 3.12 Debian slim base without HIGH/CRITICAL Trivy findings, or before production/real-data load, whichever comes first.",
+      "scope": "Backend container image scan only.",
+      "source_tool": "trivy",
+      "updated": "2026-09-14"
+    }
+  ],
+  "schema_version": "hospital-system-security-advisory-exception-register-v1",
+  "updated": "2026-09-14"
+}

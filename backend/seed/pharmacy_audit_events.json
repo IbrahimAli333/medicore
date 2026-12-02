@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "schema": "public",
+  "table": "pharmacy_audit_events",
+  "columns": [
+    "id",
+    "actor_id",
+    "entity_type",
+    "entity_id",
+    "action",
+    "patient_id",
+    "order_id",
+    "medication_id",
+    "warning_id",
+    "dispense_id",
+    "administration_id",
+    "details",
+    "created_at",
+    "hospital_id"
+  ],
+  "row_count": 0,
+  "exported_at": "2026-06-02T17:09:31.527082+00:00",
+  "mode": "metadata_only",
+  "rows": []
+}
